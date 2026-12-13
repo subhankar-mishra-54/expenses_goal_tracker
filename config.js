@@ -1,0 +1,3 @@
+const SUPABASE_URL = "https://adgnocelnbxkishqujaw.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFkZ25vY2VsbmJ4a2lzaHF1amF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNDE3NzcsImV4cCI6MjExMjcxNzc3N30.6gkCNoT7pL25orT_YpEYCySnRFayhW57Bbhz7mtXFh8";
+
