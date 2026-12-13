@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Expense & Goal Tracker</title>
+        <link rel="stylesheet" href="style.css" />
+        </head>
+        <body>
+          <main class="container">
+              <h1>Expense Tracker</h1>
+
+                  <form id="expense-form">
+                        <input type="text" id="title" placeholder="Item (e.g., Oats, Train ticket)" required />
+                              <input type="number" id="amount" placeholder="Amount (₹)" required />
+                                    <button type="submit">Add</button>
+                                        </form>
+
+                                            <ul id="expense-list"></ul>
+                                              </main>
+
+                                                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                                                  <script src="config.js"></script>
+                                                    <script src="app.js"></script>
+                                                    </body>
+                                                    </html>
+                                                    
