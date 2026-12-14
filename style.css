@@ -1,184 +1,219 @@
 * {
-    box-sizing: border-box;
-      font-family: system-ui, sans-serif;
-      }
+      box-sizing: border-box;
+        font-family: system-ui, sans-serif;
+        }
 
-      body {
-        background: #0f172a;
-          color: #f8fafc;
-            margin: 0;
-              padding: 20px;
-              }
+        body {
+          background: #0f172a;
+            color: #f8fafc;
+              margin: 0;
+                padding: 20px;
+                }
 
-              .container {
-                max-width: 480px;
-                  margin: 0 auto;
-                  }
+                .container {
+                  max-width: 480px;
+                    margin: 0 auto;
+                    }
 
-                  form {
-                    display: flex;
-                      flex-direction: column;
-                        gap: 10px;
-                          margin-bottom: 20px;
-                          }
+                    .hidden {
+                      display: none !important;
+                      }
 
-                          input, button {
-                            padding: 12px;
-                              border-radius: 8px;
-                                border: none;
-                                  font-size: 16px;
-                                  }
+                      .subtitle {
+                        color: #94a3b8;
+                          margin-top: -10px;
+                            margin-bottom: 20px;
+                              font-size: 14px;
+                              }
 
-                                  input {
-                                    background: #1e293b;
-                                      color: #f8fafc;
+                              .auth-switch {
+                                text-align: center;
+                                  font-size: 14px;
+                                    color: #94a3b8;
+                                      margin-top: 16px;
                                       }
 
-                                      button {
-                                        background: #22c55e;
-                                          color: #052e16;
-                                            font-weight: 600;
-                                              cursor: pointer;
+                                      .highlight-link {
+                                        color: #22c55e;
+                                          font-weight: 700;
+                                            text-decoration: underline;
+                                              margin-left: 4px;
                                               }
 
-                                              ul {
-                                                list-style: none;
-                                                  padding: 0;
-                                                  }
+                                              .header-row {
+                                                display: flex;
+                                                  justify-content: space-between;
+                                                    align-items: center;
+                                                      margin-bottom: 16px;
+                                                      }
 
-                                                  li {
-                                                    background: #1e293b;
-                                                      padding: 12px;
-                                                        border-radius: 8px;
-                                                          margin-bottom: 8px;
-                                                            display: flex;
-                                                              justify-content: space-between;
-                                                                align-items: center;
-                                                                }
+                                                      form {
+                                                        display: flex;
+                                                          flex-direction: column;
+                                                            gap: 10px;
+                                                              margin-bottom: 20px;
+                                                              }
 
-                                                                li button {
-                                                                  background: #ef4444;
-                                                                    color: #fff;
-                                                                      padding: 6px 10px;
-                                                                        font-size: 14px;
-                                                                        }
-                                                                        .hidden {
-                                                                            display: none;
-                                                                            }
+                                                              input, button, select {
+                                                                padding: 12px;
+                                                                  border-radius: 8px;
+                                                                    border: none;
+                                                                      font-size: 16px;
+                                                                      }
 
-                                                                            .subtitle {
-                                                                              color: #94a3b8;
-                                                                                margin-top: -10px;
-                                                                                  margin-bottom: 20px;
-                                                                                    font-size: 14px;
-                                                                                    }
+                                                                      input, select {
+                                                                        background: #1e293b;
+                                                                          color: #f8fafc;
+                                                                          }
 
-                                                                                    .header-row {
-                                                                                      display: flex;
-                                                                                        justify-content: space-between;
-                                                                                          align-items: center;
-                                                                                            margin-bottom: 16px;
-                                                                                            }
+                                                                          button {
+                                                                            background: #22c55e;
+                                                                              color: #052e16;
+                                                                                font-weight: 600;
+                                                                                  cursor: pointer;
+                                                                                  }
 
-                                                                                            .secondary-btn {
-                                                                                              background: #334155;
-                                                                                                color: #f8fafc;
-                                                                                                }
+                                                                                  .secondary-btn {
+                                                                                    background: #334155;
+                                                                                      color: #f8fafc;
+                                                                                      }
 
-                                                                                                .logout-btn {
-                                                                                                  background: #475569;
-                                                                                                    color: #f8fafc;
-                                                                                                      padding: 8px 12px;
-                                                                                                        font-size: 14px;
-                                                                                                        }
-                                                                                                        select {
-                                                                                                            padding: 12px;
-                                                                                                              border-radius: 8px;
-                                                                                                                border: none;
-                                                                                                                  font-size: 16px;
-                                                                                                                    background: #1e293b;
-                                                                                                                      color: #f8fafc;
-                                                                                                                      }
+                                                                                      .logout-btn {
+                                                                                        background: #475569;
+                                                                                          color: #f8fafc;
+                                                                                            padding: 8px 12px;
+                                                                                              font-size: 14px;
+                                                                                              }
 
-                                                                                                                      .form-row {
-                                                                                                                        display: flex;
-                                                                                                                          gap: 10px;
+                                                                                              .form-row, .form-actions {
+                                                                                                display: flex;
+                                                                                                  gap: 10px;
+                                                                                                  }
+
+                                                                                                  .form-row input,
+                                                                                                  .form-row select,
+                                                                                                  .form-actions button {
+                                                                                                    flex: 1;
+                                                                                                    }
+
+                                                                                                    .summary-card {
+                                                                                                      background: #1e293b;
+                                                                                                        padding: 16px;
+                                                                                                          border-radius: 12px;
+                                                                                                            margin-bottom: 20px;
+                                                                                                            }
+
+                                                                                                            .summary-top {
+                                                                                                              display: flex;
+                                                                                                                justify-content: space-between;
+                                                                                                                  align-items: center;
+                                                                                                                    margin-bottom: 12px;
+                                                                                                                    }
+
+                                                                                                                    .summary-top h2 {
+                                                                                                                      margin: 4px 0 0;
+                                                                                                                        font-size: 26px;
+                                                                                                                          color: #22c55e;
                                                                                                                           }
 
-                                                                                                                          .form-row input,
-                                                                                                                          .form-row select {
-                                                                                                                            flex: 1;
-                                                                                                                              width: 50%;
-                                                                                                                              }
+                                                                                                                          .label {
+                                                                                                                            font-size: 12px;
+                                                                                                                              color: #94a3b8;
+                                                                                                                                display: block;
+                                                                                                                                }
 
-                                                                                                                              .summary-card {
-                                                                                                                                background: #1e293b;
-                                                                                                                                  padding: 16px;
-                                                                                                                                    border-radius: 12px;
-                                                                                                                                      margin-bottom: 20px;
-                                                                                                                                      }
+                                                                                                                                .goal-box input {
+                                                                                                                                  width: 110px;
+                                                                                                                                    padding: 6px 8px;
+                                                                                                                                      margin-top: 4px;
+                                                                                                                                        background: #0f172a;
+                                                                                                                                          text-align: right;
+                                                                                                                                          }
 
-                                                                                                                                      .summary-top {
-                                                                                                                                        display: flex;
-                                                                                                                                          justify-content: space-between;
-                                                                                                                                            align-items: center;
-                                                                                                                                              margin-bottom: 12px;
-                                                                                                                                              }
+                                                                                                                                          .progress-track {
+                                                                                                                                            background: #0f172a;
+                                                                                                                                              height: 10px;
+                                                                                                                                                border-radius: 999px;
+                                                                                                                                                  overflow: hidden;
+                                                                                                                                                  }
 
-                                                                                                                                              .summary-top h2 {
-                                                                                                                                                margin: 4px 0 0;
-                                                                                                                                                  font-size: 26px;
-                                                                                                                                                    color: #22c55e;
-                                                                                                                                                    }
-
-                                                                                                                                                    .label {
-                                                                                                                                                      font-size: 12px;
-                                                                                                                                                        color: #94a3b8;
-                                                                                                                                                          display: block;
+                                                                                                                                                  .progress-fill {
+                                                                                                                                                    background: #22c55e;
+                                                                                                                                                      height: 100%;
+                                                                                                                                                        width: 0%;
+                                                                                                                                                          transition: width 0.3s ease;
                                                                                                                                                           }
 
-                                                                                                                                                          .goal-box input {
-                                                                                                                                                            width: 110px;
-                                                                                                                                                              padding: 6px 8px;
-                                                                                                                                                                margin-top: 4px;
-                                                                                                                                                                  background: #0f172a;
-                                                                                                                                                                    text-align: right;
+                                                                                                                                                          .goal-status {
+                                                                                                                                                            margin: 8px 0 0;
+                                                                                                                                                              font-size: 13px;
+                                                                                                                                                                color: #cbd5e1;
+                                                                                                                                                                }
+
+                                                                                                                                                                .chart-wrap {
+                                                                                                                                                                  max-width: 240px;
+                                                                                                                                                                    margin: 18px auto 4px;
                                                                                                                                                                     }
 
-                                                                                                                                                                    .progress-track {
-                                                                                                                                                                      background: #0f172a;
-                                                                                                                                                                        height: 10px;
-                                                                                                                                                                          border-radius: 999px;
-                                                                                                                                                                            overflow: hidden;
+                                                                                                                                                                    .filter-row {
+                                                                                                                                                                      display: flex;
+                                                                                                                                                                        gap: 10px;
+                                                                                                                                                                          margin-bottom: 12px;
+                                                                                                                                                                          }
+
+                                                                                                                                                                          .filter-row select {
+                                                                                                                                                                            flex: 1;
                                                                                                                                                                             }
 
-                                                                                                                                                                            .progress-fill {
-                                                                                                                                                                              background: #22c55e;
-                                                                                                                                                                                height: 100%;
-                                                                                                                                                                                  width: 0%;
-                                                                                                                                                                                    transition: width 0.3s ease;
+                                                                                                                                                                            .export-btn {
+                                                                                                                                                                              background: #3b82f6;
+                                                                                                                                                                                color: #ffffff;
+                                                                                                                                                                                  white-space: nowrap;
+                                                                                                                                                                                    padding: 12px 14px;
                                                                                                                                                                                     }
 
-                                                                                                                                                                                    .goal-status {
-                                                                                                                                                                                      margin: 8px 0 0;
-                                                                                                                                                                                        font-size: 13px;
-                                                                                                                                                                                          color: #cbd5e1;
-                                                                                                                                                                                          }
+                                                                                                                                                                                    ul {
+                                                                                                                                                                                      list-style: none;
+                                                                                                                                                                                        padding: 0;
+                                                                                                                                                                                        }
 
-                                                                                                                                                                                          .filter-row {
-                                                                                                                                                                                            margin-bottom: 12px;
-                                                                                                                                                                                            }
+                                                                                                                                                                                        li {
+                                                                                                                                                                                          background: #1e293b;
+                                                                                                                                                                                            padding: 12px;
+                                                                                                                                                                                              border-radius: 8px;
+                                                                                                                                                                                                margin-bottom: 8px;
+                                                                                                                                                                                                  display: flex;
+                                                                                                                                                                                                    justify-content: space-between;
+                                                                                                                                                                                                      align-items: center;
+                                                                                                                                                                                                        gap: 10px;
+                                                                                                                                                                                                        }
 
-                                                                                                                                                                                            .filter-row select {
-                                                                                                                                                                                              width: 100%;
-                                                                                                                                                                                              }
+                                                                                                                                                                                                        .badge {
+                                                                                                                                                                                                          display: inline-block;
+                                                                                                                                                                                                            font-size: 11px;
+                                                                                                                                                                                                              background: #334155;
+                                                                                                                                                                                                                color: #cbd5e1;
+                                                                                                                                                                                                                  padding: 2px 8px;
+                                                                                                                                                                                                                    border-radius: 999px;
+                                                                                                                                                                                                                      margin-top: 4px;
+                                                                                                                                                                                                                      }
 
-                                                                                                                                                                                              .badge {
-                                                                                                                                                                                                display: inline-block;
-                                                                                                                                                                                                  font-size: 11px;
-                                                                                                                                                                                                    background: #334155;
-                                                                                                                                                                                                      color: #cbd5e1;
-                                                                                                                                                                                                        padding: 2px 8px;
-                                                                                                                                                                                                          border-radius: 999px;
-                                                                                                                                                                                                            margin-top: 4px;
-                                                                                                                                                                                              }
+                                                                                                                                                                                                                      .item-actions {
+                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                          gap: 6px;
+                                                                                                                                                                                                                          }
+
+                                                                                                                                                                                                                          .edit-btn {
+                                                                                                                                                                                                                            background: #f59e0b;
+                                                                                                                                                                                                                              color: #1c1917;
+                                                                                                                                                                                                                                padding: 6px 10px;
+                                                                                                                                                                                                                                  font-size: 14px;
+                                                                                                                                                                                                                                  }
+
+                                                                                                                                                                                                                                  .delete-btn {
+                                                                                                                                                                                                                                    background: #ef4444;
+                                                                                                                                                                                                                                      color: #fff;
+                                                                                                                                                                                                                                        padding: 6px 10px;
+                                                                                                                                                                                                                                          font-size: 14px;
+                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                          
