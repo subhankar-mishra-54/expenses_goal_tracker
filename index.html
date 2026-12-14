@@ -8,20 +8,38 @@
         </head>
         <body>
           <main class="container">
-              <h1>Expense Tracker</h1>
+              <!-- AUTH SECTION (Shown when logged out) -->
+                  <section id="auth-section">
+                        <h1>Expense Tracker</h1>
+                              <p class="subtitle">Sign in or create an account to track your expenses</p>
+                                    <form id="auth-form">
+                                            <input type="email" id="email" placeholder="Email" required />
+                                                    <input type="password" id="password" placeholder="Password (min 6 chars)" required />
+                                                            <button type="submit" id="login-btn">Log In</button>
+                                                                    <button type="button" id="signup-btn" class="secondary-btn">Create Account</button>
+                                                                          </form>
+                                                                              </section>
 
-                  <form id="expense-form">
-                        <input type="text" id="title" placeholder="Item (e.g., Oats, Train ticket)" required />
-                              <input type="number" id="amount" placeholder="Amount (₹)" required />
-                                    <button type="submit">Add</button>
-                                        </form>
+                                                                                  <!-- APP SECTION (Shown when logged in) -->
+                                                                                      <section id="app-section" class="hidden">
+                                                                                            <div class="header-row">
+                                                                                                    <h1>My Expenses</h1>
+                                                                                                            <button id="logout-btn" class="logout-btn">Log Out</button>
+                                                                                                                  </div>
 
-                                            <ul id="expense-list"></ul>
-                                              </main>
+                                                                                                                        <form id="expense-form">
+                                                                                                                                <input type="text" id="title" placeholder="Item (e.g., Oats, Train ticket)" required />
+                                                                                                                                        <input type="number" id="amount" placeholder="Amount (₹)" required />
+                                                                                                                                                <button type="submit">Add Expense</button>
+                                                                                                                                                      </form>
 
-                                                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-                                                  <script src="config.js"></script>
-                                                    <script src="app.js"></script>
-                                                    </body>
-                                                    </html>
-                                                    
+                                                                                                                                                            <ul id="expense-list"></ul>
+                                                                                                                                                                </section>
+                                                                                                                                                                  </main>
+
+                                                                                                                                                                    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+                                                                                                                                                                      <script src="config.js"></script>
+                                                                                                                                                                        <script src="app.js"></script>
+                                                                                                                                                                        </body>
+                                                                                                                                                                        </html>
+                                                                                                                                                                        

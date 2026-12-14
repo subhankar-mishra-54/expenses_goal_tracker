@@ -1,62 +1,110 @@
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const form = document.getElementById("expense-form");
+const authSection = document.getElementById("auth-section");
+const appSection = document.getElementById("app-section");
+const authForm = document.getElementById("auth-form");
+const signupBtn = document.getElementById("signup-btn");
+const logoutBtn = document.getElementById("logout-btn");
+const expenseForm = document.getElementById("expense-form");
 const list = document.getElementById("expense-list");
 
-// 1. READ: Fetch and display expenses
-async function loadExpenses() {
-  const { data, error } = await db
-      .from("expenses")
-          .select("*")
-              .order("created_at", { ascending: false });
+// Check session on page load
+async function checkSession() {
+  const { data: { session } } = await db.auth.getSession();
+    toggleView(session);
+    }
 
-                if (error) {
-                    console.error("Load error:", error.message);
-                        return;
-                          }
+    function toggleView(session) {
+      if (session) {
+          authSection.classList.add("hidden");
+              appSection.classList.remove("hidden");
+                  loadExpenses();
+                    } else {
+                        authSection.classList.remove("hidden");
+                            appSection.classList.add("hidden");
+                                list.innerHTML = "";
+                                  }
+                                  }
 
-                            list.innerHTML = data
-                                .map(
-                                      (item) => `
-                                            <li>
-                                                    <span>${item.title} — ₹${item.amount}</span>
-                                                            <button onclick="deleteExpense(${item.id})">Delete</button>
-                                                                  </li>`
-                                                                      )
-                                                                          .join("");
-                                                                          }
+                                  // Log In
+                                  authForm.addEventListener("submit", async (e) => {
+                                    e.preventDefault();
+                                      const email = document.getElementById("email").value.trim();
+                                        const password = document.getElementById("password").value;
 
-                                                                          // 2. CREATE: Handle form submit
-                                                                          form.addEventListener("submit", async (e) => {
-                                                                            e.preventDefault();
-                                                                              const title = document.getElementById("title").value.trim();
-                                                                                const amount = parseFloat(document.getElementById("amount").value);
+                                          const { data, error } = await db.auth.signInWithPassword({ email, password });
+                                            if (error) return alert("Login failed: " + error.message);
 
-                                                                                  if (!title || isNaN(amount)) return;
+                                              toggleView(data.session);
+                                              });
 
-                                                                                    const { error } = await db.from("expenses").insert([{ title, amount }]);
+                                              // Sign Up
+                                              signupBtn.addEventListener("click", async () => {
+                                                const email = document.getElementById("email").value.trim();
+                                                  const password = document.getElementById("password").value;
 
-                                                                                      if (error) {
-                                                                                          alert("Error adding expense: " + error.message);
-                                                                                              return;
-                                                                                                }
+                                                    if (!email || password.length < 6) {
+                                                        return alert("Enter a valid email and a password of at least 6 characters.");
+                                                          }
 
-                                                                                                  form.reset();
-                                                                                                    loadExpenses();
-                                                                                                    });
+                                                            const { data, error } = await db.auth.signUp({ email, password });
+                                                              if (error) return alert("Signup failed: " + error.message);
 
-                                                                                                    // 3. DELETE: Remove an expense
-                                                                                                    async function deleteExpense(id) {
-                                                                                                      const { error } = await db.from("expenses").delete().eq("id", id);
+                                                                if (data.session) {
+                                                                    toggleView(data.session);
+                                                                      } else {
+                                                                          alert("Account created! Now tap Log In.");
+                                                                            }
+                                                                            });
 
-                                                                                                        if (error) {
-                                                                                                            alert("Error deleting: " + error.message);
-                                                                                                                return;
-                                                                                                                  }
+                                                                            // Log Out
+                                                                            logoutBtn.addEventListener("click", async () => {
+                                                                              await db.auth.signOut();
+                                                                                toggleView(null);
+                                                                                });
 
-                                                                                                                    loadExpenses();
-                                                                                                                    }
+                                                                                // READ
+                                                                                async function loadExpenses() {
+                                                                                  const { data, error } = await db
+                                                                                      .from("expenses")
+                                                                                          .select("*")
+                                                                                              .order("created_at", { ascending: false });
 
-                                                                                                                    // Load existing data when page opens
-                                                                                                                    loadExpenses();
-                                                                                                                    
+                                                                                                if (error) return console.error("Load error:", error.message);
+
+                                                                                                  list.innerHTML = data
+                                                                                                      .map(
+                                                                                                            (item) => `
+                                                                                                                  <li>
+                                                                                                                          <span>${item.title} — ₹${item.amount}</span>
+                                                                                                                                  <button onclick="deleteExpense(${item.id})">Delete</button>
+                                                                                                                                        </li>`
+                                                                                                                                            )
+                                                                                                                                                .join("");
+                                                                                                                                                }
+
+                                                                                                                                                // CREATE
+                                                                                                                                                expenseForm.addEventListener("submit", async (e) => {
+                                                                                                                                                  e.preventDefault();
+                                                                                                                                                    const title = document.getElementById("title").value.trim();
+                                                                                                                                                      const amount = parseFloat(document.getElementById("amount").value);
+
+                                                                                                                                                        if (!title || isNaN(amount)) return;
+
+                                                                                                                                                          const { error } = await db.from("expenses").insert([{ title, amount }]);
+                                                                                                                                                            if (error) return alert("Error adding expense: " + error.message);
+
+                                                                                                                                                              expenseForm.reset();
+                                                                                                                                                                loadExpenses();
+                                                                                                                                                                });
+
+                                                                                                                                                                // DELETE
+                                                                                                                                                                async function deleteExpense(id) {
+                                                                                                                                                                  const { error } = await db.from("expenses").delete().eq("id", id);
+                                                                                                                                                                    if (error) return alert("Error deleting: " + error.message);
+
+                                                                                                                                                                      loadExpenses();
+                                                                                                                                                                      }
+
+                                                                                                                                                                      checkSession();
+                                                                                                                                                                      
